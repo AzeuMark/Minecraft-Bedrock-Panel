@@ -1,0 +1,14 @@
+[Unit]
+Description=Minecraft Bedrock Server
+After=network.target
+
+[Service]
+Type=simple
+User=bedrock
+WorkingDirectory=/opt/bedrock
+ExecStart=/opt/bedrock/bedrock_server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

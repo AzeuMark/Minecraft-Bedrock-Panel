@@ -1,0 +1,16 @@
+{
+  "name": "bedrock-control-panel",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Self-hosted Bedrock control panel",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev": "npm run dev --workspace backend",
+    "dev:frontend": "echo Frontend is served by backend static files at /",
+    "build": "echo No frontend build step required",
+    "start": "npm run start --workspace backend"
+  }
+}

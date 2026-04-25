@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.local
+frontend/dist/
+data/sqlite/*.db
+data/sqlite/*.db-*
+data/backups/tmp/*.zip
+data/logs/*.log

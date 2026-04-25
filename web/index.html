@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedrock Control Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">Bedrock Panel</div>
+      <button class="nav-btn" data-page="dashboard">Dashboard</button>
+      <button class="nav-btn" data-page="console">Console</button>
+      <button class="nav-btn" data-page="logs">Logs</button>
+      <button class="nav-btn" data-page="worlds">Worlds</button>
+      <button class="nav-btn" data-page="backups">Backups</button>
+      <button class="nav-btn" data-page="domain">Domain</button>
+      <button class="nav-btn" data-page="metrics">Metrics</button>
+      <button class="nav-btn" data-page="profile">Profile</button>
+      <button class="nav-btn" data-page="settings">Settings</button>
+      <button id="logoutBtn" class="btn danger">Logout</button>
+    </aside>
+
+    <main class="main">
+      <section id="loginPage" class="page">
+        <h1>Login</h1>
+        <p class="small">Default first login: admin / ChangeMe123!</p>
+        <input id="loginUser" value="admin" placeholder="Username" />
+        <input id="loginPass" value="ChangeMe123!" type="password" placeholder="Password" />
+        <button id="loginBtn" class="btn">Login</button>
+        <div id="loginError" class="error"></div>
+      </section>
+
+      <section id="dashboardPage" class="page hidden">
+        <h1>Dashboard</h1>
+        <div class="grid3">
+          <div class="card"><b>IP</b><div id="serverIp" class="small">-</div></div>
+          <div class="card"><b>Port</b><div id="serverPort" class="small">-</div></div>
+          <div class="card"><b>Version</b><div id="serverVersion" class="small">-</div></div>
+        </div>
+        <div class="card">
+          <p>Status: <b id="serverStatus">offline</b></p>
+          <button class="btn" id="startBtn">START</button>
+          <button class="btn" id="restartBtn">RESTART</button>
+          <button class="btn danger" id="stopBtn">STOP</button>
+        </div>
+      </section>
+
+      <section id="consolePage" class="page hidden">
+        <h1>Minecraft Console</h1>
+        <div class="card">
+          <input id="consoleInput" placeholder="Type command" />
+          <button id="sendCmdBtn" class="btn">Send</button>
+        </div>
+        <pre id="consoleLog" class="log"></pre>
+      </section>
+
+      <section id="logsPage" class="page hidden">
+        <h1>Full Logs</h1>
+        <pre id="fullLogs" class="log"></pre>
+      </section>
+
+      <section id="worldsPage" class="page hidden">
+        <h1>World Manager</h1>
+        <div class="card">
+          <input id="worldName" placeholder="Optional world name" />
+          <input id="worldFile" type="file" />
+          <button id="uploadWorldBtn" class="btn">Upload World</button>
+        </div>
+        <div class="card" id="worldList"></div>
+      </section>
+
+      <section id="backupsPage" class="page hidden">
+        <h1>Backups</h1>
+        <div class="card">
+          <button id="connectDriveBtn" class="btn">Connect Google Drive</button>
+          <input id="driveFolderId" placeholder="Drive Folder ID" />
+          <button id="saveFolderBtn" class="btn">Save Folder</button>
+        </div>
+        <div class="card">
+          <input id="backupNote" maxlength="50" placeholder="Manual backup note (max 50 chars)" />
+          <button id="manualBackupBtn" class="btn">Manual Backup Now</button>
+        </div>
+        <div class="card">
+          <select id="scheduleMode">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+          <button id="saveScheduleBtn" class="btn">Save Schedule</button>
+        </div>
+        <div class="card" id="backupHistory"></div>
+      </section>
+
+      <section id="domainPage" class="page hidden">
+        <h1>Domain & SSL</h1>
+        <div class="card">
+          <input id="subdomain" placeholder="panel.example.com" />
+          <button id="saveDomainBtn" class="btn">Save Subdomain</button>
+          <button id="validateDnsBtn" class="btn">Validate DNS</button>
+          <button id="sslBtn" class="btn">Provision SSL</button>
+          <p id="domainStatus" class="small"></p>
+        </div>
+      </section>
+
+      <section id="metricsPage" class="page hidden">
+        <h1>Realtime Metrics</h1>
+        <div class="grid3">
+          <div class="card"><b>CPU</b><div id="cpuPct">-</div></div>
+          <div class="card"><b>RAM</b><div id="ramPct">-</div></div>
+          <div class="card"><b>Time</b><div id="metricTs" class="small">-</div></div>
+        </div>
+      </section>
+
+      <section id="profilePage" class="page hidden">
+        <h1>Profile</h1>
+        <div class="card">
+          <input id="profileUser" placeholder="Username" />
+          <input id="profileEmail" placeholder="Email" />
+          <input id="profilePass" type="password" placeholder="New Password" />
+          <button id="saveProfileBtn" class="btn">Save Profile</button>
+        </div>
+        <div class="card">
+          <input id="avatarFile" type="file" />
+          <button id="uploadAvatarBtn" class="btn">Upload Avatar (max 3MB)</button>
+        </div>
+      </section>
+
+      <section id="settingsPage" class="page hidden">
+        <h1>Danger Zone</h1>
+        <div class="card">
+          <p class="small">This removes server runtime and world files. Backups are kept by default.</p>
+          <input id="deleteConfirm" placeholder="Type DELETE_SERVER" />
+          <button id="deleteServerBtn" class="btn danger">Delete Server Entirely</button>
+          <p id="deleteResult" class="small"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
